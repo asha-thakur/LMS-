@@ -27,6 +27,11 @@ const Login = () => {
     } else {
       setLoginInput({ ...loginInput, [name]: value });
     }
+  };
+
+  const handleRegistration = (type) => {
+    const inputData = type ==="signup" ? signupInput : loginInput;
+    console.log(inputData);
   }
 
 
@@ -56,7 +61,8 @@ const Login = () => {
                   value={signupInput.name}
                   onChange={(e) => changeInputHandler(e, "signup")}
                   placeholder="Eg. john Doe"
-                  required="true" />
+                  required />
+
               </div>
               <div className="space-y-1 mt-2">
                 <Label htmlFor="email">Email</Label>
@@ -65,7 +71,7 @@ const Login = () => {
                   value={signupInput.email}
                   placeholder="Eg.  john Doe@gmail.com"
                   onChange={(e) => changeInputHandler(e, "signup")}
-                  required="true" />
+                  required />
               </div>
 
               <div className="space-y-1 mt-2">
@@ -75,8 +81,8 @@ const Login = () => {
                   value={signupInput.password}
                   placeholder="Eg. xyz"
                   onChange={(e) => changeInputHandler(e, "signup")}
-                  required="true" />
-                <Button>Signup</Button>
+                  required />
+                <Button onClick={() => handleRegistration("signup")}>Signup</Button>
               </div>
             </CardContent>
           </Card>
@@ -115,7 +121,7 @@ const Login = () => {
 
             </CardContent>
             <CardFooter>
-              <Button>Login</Button>
+              <Button onClick={() => handleRegistration("login")}>Login</Button>
             </CardFooter>
           </Card>
         </TabsContent>
