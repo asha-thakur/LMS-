@@ -1,3 +1,5 @@
+import { appStore } from "./app/store";
+console.log(appStore.getState());
 import './App.css'
 import { Button } from './components/ui/button'
 import Login from './pages/Login'
