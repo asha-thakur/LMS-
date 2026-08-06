@@ -11,6 +11,7 @@ if(!name || !email || !password){
     })
 }
 const user = await User.findOne({email});
+
 if(user){
     return res.status(400).json({
         success:false,
@@ -46,6 +47,9 @@ export const login = async (req,res) => {
     })
 }
 const user = await User.findOne({email});
+console.log("Email received:", email);
+console.log("User found:", user);
+
 if(!user){
     return res.status(400).json({
         success:false,
