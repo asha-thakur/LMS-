@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcrypt.js";
+import { generateToken } from "../utils/generateToken.js";
 export const register = async (req,res) => {
     try {
 const {name, email, password} = req.body;
@@ -58,7 +59,7 @@ if(!isPasswordMatch){
         message:"Incorrect email or password"
     })
 }
-generateToken 
+generateToken (res,user, `Welcome back ${user.name}`);
     } catch (error) {
         console.log(error);
 
