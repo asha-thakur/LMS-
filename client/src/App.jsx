@@ -4,6 +4,7 @@ import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { MainLayuot } from "./layout/MainLayuot";
 import HeroSection from "./pages/student/HeroSection";
 import Login from "./pages/Login";
+import { Courses } from "./pages/student/Courses";
 // import Dashboard from "./pages/dashboard"; // Baad me use karenge
 
 const appRouter = createBrowserRouter([
@@ -16,7 +17,7 @@ const appRouter = createBrowserRouter([
         element: (
           <>
             <HeroSection />
-            {/* Course */}
+            <Courses/>
           </>
         ),
       },
