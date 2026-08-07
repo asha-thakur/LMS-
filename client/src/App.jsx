@@ -1,27 +1,39 @@
-import {Routes, Route } from "react-router-dom";
-import Dashboard from "./pages/dashboard";
-import './App.css'
-import { Button } from './components/ui/button'
-import { Navbar } from './components/ui/Navbar';
-import Login from './pages/Login'
+import "./App.css";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+
+import { MainLayuot } from "./layout/MainLayuot";
 import HeroSection from "./pages/student/HeroSection";
+import Login from "./pages/Login";
+// import Dashboard from "./pages/dashboard"; // Baad me use karenge
+
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayuot />,
+    children: [
+      {
+        index: true,
+        element: (
+          <>
+            <HeroSection />
+            {/* Course */}
+          </>
+        ),
+      },
+      {
+        path: "login",
+        element: <Login />,
+      },
+      // {
+      //   path: "dashboard",
+      //   element: <Dashboard />,
+      // },
+    ],
+  },
+]);
 
 function App() {
-  return (
-  
-<main>
-  <Navbar/>
-  <HeroSection/>
-  <Routes>
-    <Route path="/" element={<Login/>} />
-    <Route path="/login" element={<Login/>} />
-    <Route path="/dashboard" element={<Dashboard/>} />
-  </Routes>
-</main>
-
-   
-  )
-  
+  return <RouterProvider router={appRouter} />;
 }
 
 export default App;

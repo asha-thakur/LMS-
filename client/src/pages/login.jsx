@@ -19,6 +19,7 @@ import { CardFooter } from "@/components/ui/card"
 import { useLoginUserMutation, useRegisterUserMutation } from "@/features/api/authApi"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
+import { useNavigate } from "react-router-dom"
 const Login = () => {
   const [signupInput, setSignupInput] = useState({ name: "", email: "", password: "" });
   const [loginInput, setLoginInput] = useState({ email: "", password: "" });
@@ -41,7 +42,7 @@ const Login = () => {
       isSuccess: loginIsSuccess,
     },
   ] = useLoginUserMutation();
-
+const navigate = useNavigate();
   const changeInputHandler = (e, type) => {
     const { name, value } = e.target;
     if (type === "signup") {
@@ -65,7 +66,8 @@ if(registerError){
   toast.error(registerData.data.message || "Signup Failed");
 }
 if(loginIsSuccess && loginData){
-  toast.success(loginData.message || "Login successful.")
+  toast.success(loginData.message || "Login successful.");
+navigate("/");
 }
 if(loginError){
   toast.error(loginData.data.message || "Login Failed");
