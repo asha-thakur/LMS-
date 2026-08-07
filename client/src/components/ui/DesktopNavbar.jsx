@@ -21,7 +21,7 @@ import {
 import { Darkmode } from "../../darkmode";
 
 export const DesktopNavbar = () => {
-  const user = false;
+  const user = true;
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
