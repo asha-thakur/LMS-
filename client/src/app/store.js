@@ -1,9 +1,15 @@
-import {configureStore} from "@reduxjs/toolkit";
+import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/authSlice";
+import { authApi } from "../features/api/authApi";
 
 export const appStore = configureStore({
-    reducer:{
-auth: authReducer
-    },
-    devTools: process.env.NODE_ENV !== "production",
+  reducer: {
+    auth: authReducer,
+    [authApi.reducerPath]: authApi.reducer,
+  },
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(authApi.middleware),
+
+  devTools: process.env.NODE_ENV !== "production",
 });

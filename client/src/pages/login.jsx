@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   Card,
   CardContent,
@@ -16,9 +16,31 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { CardFooter } from "@/components/ui/card"
+import { useLoginUserMutation, useRegisterUserMutation } from "@/features/api/authApi"
+import { Loader2 } from "lucide-react"
+import { toast } from "sonner"
 const Login = () => {
-  const [signupInput, setSignupInput] = useState({ name: "", email: "", password: "" })
-  const [loginInput, setLoginInput] = useState({ email: "", password: "" })
+  const [signupInput, setSignupInput] = useState({ name: "", email: "", password: "" });
+  const [loginInput, setLoginInput] = useState({ email: "", password: "" });
+
+  const [
+    registerUser,
+    {
+      data: registerData,
+      error: registerError,
+      isLoading: registerIsLoading,
+      isSuccess: registerIsSuccess
+    },
+  ] = useRegisterUserMutation();
+  const [
+    loginUser,
+    {
+      data: loginData,
+      error: loginError,
+      isLoading: loginIsLoading,
+      isSuccess: loginIsSuccess,
+    },
+  ] = useLoginUserMutation();
 
   const changeInputHandler = (e, type) => {
     const { name, value } = e.target;
@@ -29,14 +51,28 @@ const Login = () => {
     }
   };
 
-  const handleRegistration = (type) => {
-    const inputData = type ==="signup" ? signupInput : loginInput;
-    console.log(inputData);
-  }
+  const handleRegistration = async (type) => {
+    const inputData = type === "signup" ? signupInput : loginInput;
+    const action = type === "signup" ? registerUser : loginUser;
+    await action(inputData);
+  };
 
-
+  useEffect(() => {
+if(registerIsSuccess && registerData){
+  toast.success(registerData.message || "Signup successful.")
+}
+if(registerError){
+  toast.error(registerData.data.message || "Signup Failed");
+}
+if(loginIsSuccess && loginData){
+  toast.success(loginData.message || "Login successful.")
+}
+if(loginError){
+  toast.error(loginData.data.message || "Login Failed");
+}
+  }, [loginIsLoading, registerIsLoading, loginData, registerData, loginError, registerError]);
   return (
-    <div className="flex items-center w-full justify-center">
+    <div className="flex items-center w-full justify-center mt-20">
       <Tabs defaultValue="overview" className="w-[400px]">
         <TabsList>
           <TabsTrigger value="signup">Signup</TabsTrigger>
@@ -82,7 +118,15 @@ const Login = () => {
                   placeholder="Eg. xyz"
                   onChange={(e) => changeInputHandler(e, "signup")}
                   required />
-                <Button onClick={() => handleRegistration("signup")}>Signup</Button>
+                <Button disabled={registerIsLoading} onClick={() => handleRegistration("signup")}>
+                  {
+                    registerIsLoading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
+                      </>
+                    ) : "Signup"
+                  }
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -121,7 +165,15 @@ const Login = () => {
 
             </CardContent>
             <CardFooter>
-              <Button onClick={() => handleRegistration("login")}>Login</Button>
+              <Button disabled={loginIsLoading} onClick={() => handleRegistration("login")}>
+                {
+                  loginIsLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
+                    </>
+                  ) : "Login"
+                }
+              </Button>
             </CardFooter>
           </Card>
         </TabsContent>
