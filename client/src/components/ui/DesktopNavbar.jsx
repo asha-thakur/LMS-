@@ -66,6 +66,7 @@ export const DesktopNavbar = () => {
                     onClick={() => navigate("/my-learning")}
                   >
                     My Learning
+
                   </DropdownMenuItem>
 
                   <DropdownMenuItem

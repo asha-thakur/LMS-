@@ -21,24 +21,38 @@ export const MobileNavbar = () => {
             <Menu />
           </Button>
         </SheetTrigger>
-        <SheetContent side="right">
-          <SheetHeader>
+
+        {/* flex-col + h-full + p-0 -> poora sheet ek column banega */}
+        <SheetContent side="right" className="flex flex-col h-full p-0">
+          <SheetHeader className="flex flex-row items-center justify-between px-4 py-4 border-b">
             <SheetTitle>E-Learning</SheetTitle>
-          </SheetHeader>
-          <nav className="flex flex-col gap-4 mt-6">
             <Darkmode />
+          </SheetHeader>
+
+          {/* Middle section - flex-1 taaki bacha hua space le, aur scroll ho sake */}
+          <nav className="flex flex-col gap-2 px-4 py-4 flex-1 overflow-y-auto">
             {user ? (
               <>
-                <Button variant="ghost">Dashboard</Button>
-                <Button variant="ghost">Logout</Button>
+                <Button variant="ghost" className="justify-start">My Learning</Button>
+                <Button variant="ghost" className="justify-start">Edit Profile</Button>
+                <Button variant="ghost" className="justify-start">Logout</Button>
               </>
             ) : (
               <>
-                <Button variant="outline">Login</Button>
-                <Button>Signup</Button>
+                <Button variant="outline" className="justify-start">Login</Button>
+                <Button variant="default" className="justify-start">Sign up</Button>
               </>
             )}
           </nav>
+
+          {/* Bottom - Dashboard hamesha niche pinned, mt-auto se */}
+          {user && (
+            <div className="p-4 border-t mt-auto">
+              <Button className="w-full h-12 text-base font-semibold">
+                Dashboard
+              </Button>
+            </div>
+          )}
         </SheetContent>
       </Sheet>
     </div>
