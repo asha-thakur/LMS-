@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import { generateToken } from "../utils/generateToken.js";
+import { deleteMediaFromCloudinary, uploadMedia } from "../utils/cloudinary.js";
 export const register = async (req,res) => {
     try {
 const {name, email, password} = req.body;
@@ -114,25 +115,53 @@ message:"Failed to load user"
 export const updateProfile = async (req, res) => {
     try {
         const userId = req.id;
-        const {name} = req.body;
-        const profilePhoto = req.files;
+        const { name } = req.body;
 
-const user = await User.findById(userId);
-if(!user){
-     return res.status(404).json({
-                message:"User not found",
-                success:false
-            })
-}
+        const user = await User.findById(userId);
 
-const updatedData = {name, photoUrl}
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+                success: false
+            });
+        }
+
+        let photoUrl = user.photoUrl;
+
+        // New profile photo uploaded
+        if (req.file) {
+            if (user.photoUrl) {
+                const publicId = user.photoUrl.split("/").pop().split(".")[0];
+                await deleteMediaFromCloudinary(publicId);
+            }
+
+            const cloudResponse = await uploadMedia(req.file.path);
+            photoUrl = cloudResponse.secure_url;
+        }
+
+        const updatedData = {
+            name,
+            photoUrl
+        };
+
+        const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            updatedData,
+            { new: true }
+        ).select("-password");
+
+        return res.status(200).json({
+            success: true,
+            user: updatedUser,
+            message: "Profile updated successfully."
+        });
 
     } catch (error) {
-         console.log(error);
+        console.log(error);
 
-return res.status(500).json({
-success:false,
-message:"Failed to update profile"
-})  
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update profile"
+        });
     }
-}
+};

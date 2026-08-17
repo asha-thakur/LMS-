@@ -1,5 +1,5 @@
 import { School } from "lucide-react";
-import React from "react";
+import React, { useEffect } from "react";
 import { Button } from "./button";
 import {
   DropdownMenu,
@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { userLoggedOut } from "@/features/authSlice";
 import { useNavigate } from "react-router-dom";
 import {
@@ -19,16 +19,31 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar";
 import { Darkmode } from "../../darkmode";
+import { useLogoutUserMutation } from "@/features/api/authApi";
+import { toast } from "sonner";
 
 export const DesktopNavbar = () => {
-  const user = true;
+  const {user} = useSelector(store=>store.auth);
+
+  const [logoutUser, {data, isSuccess}] = useLogoutUserMutation();
+
+
+
+  useEffect(()=> {
+    if(isSuccess){
+      toast.success(data.message || "User log out.");
+navigate("/login");
+    }
+  }, [isSuccess])
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const logoutHandler = () => {
-    dispatch(userLoggedOut());
-    navigate("/login");
-  };
+  const logoutHandler = async () => {
+  await logoutUser();       
+  dispatch(userLoggedOut());
+  navigate("/login");
+};
 
   return (
     <div className="hidden md:block h-full w-full">
@@ -51,7 +66,7 @@ export const DesktopNavbar = () => {
               <DropdownMenuTrigger asChild>
                 <Avatar className="cursor-pointer">
                   <AvatarImage
-                    src="https://github.com/shadcn.png"
+                    src={ user?.photoUrl || "https://github.com/shadcn.png"}
                     alt="@shadcn"
                   />
                   <AvatarFallback>CN</AvatarFallback>
@@ -74,12 +89,18 @@ export const DesktopNavbar = () => {
                   >
                     Edit Profile
                   </DropdownMenuItem>
-
-                  <DropdownMenuItem
+{
+  user.role === "instructor" && (
+    <>
+     <DropdownMenuItem
                     onClick={() => navigate("/dashboard")}
                   >
                     Dashboard
                   </DropdownMenuItem>
+    </>
+  )
+}
+                 
                 </DropdownMenuGroup>
 
                 <DropdownMenuSeparator />
@@ -91,14 +112,10 @@ export const DesktopNavbar = () => {
             </DropdownMenu>
           ) : (
             <>
-              <Button
-                variant="outline"
-                onClick={() => navigate("/login")}
-              >
-                Login
-              </Button>
-
-              <Button onClick={() => navigate("/signup")}>
+             <Button variant="outline" className="justify-start" onClick={() => {console.log("Login clicked"); navigate("/login");}}>
+  Login
+</Button>
+              <Button onClick={() => navigate("/login")}>
                 Signup
               </Button>
             </>

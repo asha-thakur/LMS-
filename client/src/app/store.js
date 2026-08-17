@@ -13,3 +13,8 @@ export const appStore = configureStore({
 
   devTools: process.env.NODE_ENV !== "production",
 });
+
+const initializeApp = async () => {
+  await appStore.dispatch(authApi.endpoints.loadUser.initiate({}, {forceRefetch:true}))
+}
+initializeApp();
