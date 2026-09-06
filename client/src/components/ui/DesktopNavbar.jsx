@@ -23,16 +23,16 @@ import { useLogoutUserMutation } from "@/features/api/authApi";
 import { toast } from "sonner";
 
 export const DesktopNavbar = () => {
-  const {user} = useSelector(store=>store.auth);
+  const { user } = useSelector(store => store.auth);
 
-  const [logoutUser, {data, isSuccess}] = useLogoutUserMutation();
+  const [logoutUser, { data, isSuccess }] = useLogoutUserMutation();
 
 
 
-  useEffect(()=> {
-    if(isSuccess){
+  useEffect(() => {
+    if (isSuccess) {
       toast.success(data.message || "User log out.");
-navigate("/login");
+      navigate("/login");
     }
   }, [isSuccess])
 
@@ -40,10 +40,10 @@ navigate("/login");
   const navigate = useNavigate();
 
   const logoutHandler = async () => {
-  await logoutUser();       
-  dispatch(userLoggedOut());
-  navigate("/login");
-};
+    await logoutUser();
+    dispatch(userLoggedOut());
+    navigate("/login");
+  };
 
   return (
     <div className="hidden md:block h-full w-full">
@@ -66,7 +66,7 @@ navigate("/login");
               <DropdownMenuTrigger asChild>
                 <Avatar className="cursor-pointer">
                   <AvatarImage
-                    src={ user?.photoUrl || "https://github.com/shadcn.png"}
+                    src={user?.photoUrl || "https://github.com/shadcn.png"}
                     alt="@shadcn"
                   />
                   <AvatarFallback>CN</AvatarFallback>
@@ -89,18 +89,18 @@ navigate("/login");
                   >
                     Edit Profile
                   </DropdownMenuItem>
-{
-  user.role === "instructor" && (
-    <>
-     <DropdownMenuItem
-                    onClick={() => navigate("/dashboard")}
-                  >
-                    Dashboard
-                  </DropdownMenuItem>
-    </>
-  )
-}
-                 
+                  {
+                    user.role === "instructor" && (
+                      <>
+                        <DropdownMenuItem
+                          onClick={() => navigate("/dashboard")}
+                        >
+                          Dashboard
+                        </DropdownMenuItem>
+                      </>
+                    )
+                  }
+
                 </DropdownMenuGroup>
 
                 <DropdownMenuSeparator />
@@ -112,9 +112,9 @@ navigate("/login");
             </DropdownMenu>
           ) : (
             <>
-             <Button variant="outline" className="justify-start" onClick={() => {console.log("Login clicked"); navigate("/login");}}>
-  Login
-</Button>
+              <Button variant="outline" className="justify-start" onClick={() => { console.log("Login clicked"); navigate("/login"); }}>
+                Login
+              </Button>
               <Button onClick={() => navigate("/login")}>
                 Signup
               </Button>

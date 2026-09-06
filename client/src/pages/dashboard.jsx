@@ -1,10 +1,16 @@
-const Dashboard = () => {
+import {  Card, CardHeader, CardTitle } from '@/components/ui/card';
+import React from 'react'
+
+export const dashboard = () => {
   return (
-    <div className="mt-16 p-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
-      <p>Welcome to your dashboard.</p>
+    <div className=' ml-10 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
+<Card>
+    <CardHeader>
+        <CardTitle>Total Sales</CardTitle>
+    </CardHeader>
+</Card>
     </div>
   )
 }
 
-export default Dashboard;
+export default dashboard;

@@ -7,8 +7,10 @@ import Login from "./pages/Login";
 import { Courses } from "./pages/student/Courses";
 import MyLearning from "./pages/student/MyLearning";
 import { Profile } from "./pages/student/Profile";
-// import Dashboard from "./pages/dashboard"; // Baad me use karenge
-
+import  Dashboard  from "./pages/dashboard"; 
+import AddCourse from "./pages/admin/course/AddCourse";
+import { CourseTable } from "./pages/admin/CourseTable";
+import Sidebar from "./pages/admin/Sidebar";
 const appRouter = createBrowserRouter([
   {
     path: "/",
@@ -34,10 +36,32 @@ const appRouter = createBrowserRouter([
   {
     path:"profile",
     element:<Profile/>
-  }
-    ]
-  }
-])
+  },
+  {
+    path: "dashboard",
+    element: <Dashboard/>
+  },
+
+// admin routes start from here
+{
+  path:"admin",
+  element:<Sidebar/>,
+  children: [
+    {
+    path: "dashboard",
+    element: <Dashboard/>,
+    },
+    {
+      path: "course",
+      element: <CourseTable/>,
+    },
+  ]
+}
+
+    ],
+
+  },
+]);
 
 function App() {
   return <RouterProvider router={appRouter} />;
