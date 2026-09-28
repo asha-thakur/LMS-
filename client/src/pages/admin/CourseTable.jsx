@@ -1,5 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router-dom'
+import { useGetCreatorCoursesQuery } from '@/features/api/CourseApi'
+
 import {
   Table,
   TableBody,
@@ -11,8 +13,9 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import React from 'react'
+import { Edit } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 
-// 👇 Array yahan, component ke BAHAR/UPAR
 const invoices = [
   { invoice: "INV001", paymentStatus: "Pending", totalAmount: "$100.00", paymentMethod: "Cash" },
   { invoice: "INV002", paymentStatus: "Pending", totalAmount: "$150.00", paymentMethod: "PayPal" },
@@ -24,13 +27,16 @@ const invoices = [
 ];
 
 export const CourseTable = () => {
+  const {data, isLoading} = useGetCreatorCoursesQuery();
   const navigate = useNavigate();
+  if(isLoading) return <h1>Loading...</h1>
+  
   return (
     <div>
-      <Button onClick={()=> navigate(`/admin/course/create`)}>Create a new course</Button>
+      <Button onClick={() => navigate(`/admin/course/create`)}>Create a new course</Button>
 
-      <Table>
-        <TableCaption>A list of your recent invoices.</TableCaption>
+      <Table> 
+        <TableCaption>A list of your recent courses.</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead className="w-[100px]">Price</TableHead>
@@ -40,21 +46,17 @@ export const CourseTable = () => {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {invoices.map((invoice) => (
-            <TableRow key={invoice.invoice}>
-              <TableCell className="font-medium">{invoice.invoice}</TableCell>
-              <TableCell>{invoice.paymentStatus}</TableCell>
-              <TableCell>{invoice.paymentMethod}</TableCell>
-              <TableCell className="text-right">{invoice.totalAmount}</TableCell>
+          {data.courses.map((course) => (
+            <TableRow key={course._id}>
+              <TableCell className="font-medium">{course?.coursePrice || "NA"}</TableCell>
+              <TableCell> <Badge>{course.isPublished ? "Published" : "Draft"} </Badge> </TableCell>
+              <TableCell>{course?.courseTitle || "NA"}</TableCell>
+              <TableCell className="text-right">{course.totalAmount}</TableCell>
+           <Button size= "sm" variant= "ghost"><Edit/></Button>
             </TableRow>
+
           ))}
         </TableBody>
-        <TableFooter>
-          <TableRow>
-            <TableCell colSpan={3}>Total</TableCell>
-            <TableCell className="text-right">$2,500.00</TableCell>
-          </TableRow>
-        </TableFooter>
       </Table>
     </div>
   )
