@@ -6,7 +6,7 @@ const Sidebar = () => {
   return (
     <div className="flex mt-20">
 
-      <div className="hidden lg:block w-[250px] sm:w-[300px] space-y-8 border-r p-5  h-screen">
+      <div className="hidden lg:block  w-[250px] sm:w-[300px] space-y-8 border-r p-5  top-0 h-screen">
 
         <div className="space-y-4 flex flex-col">
 
@@ -31,9 +31,9 @@ const Sidebar = () => {
       </div>
 
       <div className="flex-1 p-10">
-        <Outlet/>
+        <Outlet />
       </div>
-      
+
 
     </div>
   );
